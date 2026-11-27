@@ -26,7 +26,8 @@ MCP is an open protocol that lets AI assistants and agents call external tools t
 | `get_crypto_price` | Current price and 24h change for a cryptocurrency | CoinGecko |
 | `check_website_status` | HTTP status code and response time for any URL | Native `fetch` |
 | `get_github_user` | Public GitHub profile details for a username | GitHub REST API |
-
+| `getCurrentTime`| get current time best on timezon |
+| `codeForceScan` | Public Codeforce profile details |
 Every tool call returns plain JSON. No tool requires any secret, token, or paid plan — that includes the underlying data sources, not just this server.
 
 ## Using It in Your Own Project

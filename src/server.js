@@ -11,6 +11,8 @@ const {
   handleGetCryptoPrice,
   handleCheckWebsiteStatus,
   handleGetGithubUser,
+getCurrentTime,
+codeForceScan
 } = require('./handlers.js');
 
 const PORT = Number(process.env.PORT) || 3001;
@@ -31,6 +33,27 @@ function createMcpServer() {
     name: 'remote-utility-mcp-server',
     version: '1.1.0',
   });
+
+
+
+
+server.tool(
+  'codeforces_user_info',
+  'Get Codeforces user profile and rating information for a handle.',
+  {
+    username: z.string().min(1).describe('Codeforces handle, e.g., tourist'),
+  },
+  ({ username }) => toToolResult(codeForceScan({ username }))
+);
+
+server.tool(
+  'get_current_time',
+  'Get the current date and time for a given IANA timezone (defaults to Asia/Dhaka).',
+  {
+    timezone: z.string().optional().describe('IANA timezone, e.g., Asia/Dhaka, America/New_York'),
+  },
+  ({ timezone }) => toToolResult(getCurrentTime({ timezone }))
+);
 
   server.tool(
     'get_weather',

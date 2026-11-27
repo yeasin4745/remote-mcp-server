@@ -165,6 +165,47 @@ async function handleGetGithubUser({ username }) {
   };
 }
 
+
+
+
+
+async function codeForceScan({ username }) {
+    try {
+        let data = await fetch(`https://codeforces.com/api/user.info?handles=${username}`)
+        
+        let results = await data.json()
+        
+        return JSON.stringify(results)
+    } catch (e) {
+        return JSON.stringify({ e })
+    }
+    
+}
+
+async function getCurrentTime({ timezone }) {
+    const now = new Date();
+ 
+   // Format: YYYY-MM-DD HH:MM:SS
+    const formattedDate = now.toLocaleString('en-US', {
+        timeZone: timezone || "Asia/Dhaka",
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    }).replace(/(\d+)\/(\d+)\/(\d+), (\d+:\d+:\d+)/, '$3-$1-$2 $4');
+    
+    return JSON.stringify({
+        date: formattedDate.split(' ')[0],
+        time: formattedDate.split(' ')[1],
+        timezone: timezone,
+        full: formattedDate
+    });
+}
+
+
 module.exports = {
   handleGetWeather,
   handleDomainToIp,
@@ -172,4 +213,6 @@ module.exports = {
   handleGetCryptoPrice,
   handleCheckWebsiteStatus,
   handleGetGithubUser,
+getCurrentTime,
+codeForceScan
 };
