@@ -101,8 +101,9 @@ curl -X POST https://remote-mcp-server-c1cx.onrender.com/mcp \
 ## Running Your Own Copy
 
 ```bash
-git clone <this-repository-url>
-cd remote-utility-mcp-server
+git clone https://github.com/yeasin4745/remote-mcp-server.git
+
+cd remote-mcp-server
 npm install
 npm start
 ```
