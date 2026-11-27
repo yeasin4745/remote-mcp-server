@@ -46,7 +46,7 @@ Health check endpoint: `GET /health`
 2. In Render, choose **New → Blueprint** and point it at the repository. Render will read `render.yaml` automatically.
 3. Once deployed, your remote MCP endpoint will be:
    ```
-   https://<your-service-name>.onrender.com/mcp
+   https://remote-mcp-server-c1cx.onrender.com/mcp
    ```
 4. Connect from any device using this URL in any MCP client.
 
@@ -66,16 +66,3 @@ x-api-key: <MCP_API_KEY>
 
 Leave `MCP_API_KEY` unset to keep the server fully open.
 
-## Connecting From a Client
-
-Any MCP client using `StreamableHTTPClientTransport` can connect directly:
-
-```bash
-node mcp-client.js https://<your-service-name>.onrender.com/mcp
-```
-
-## Notes
-
-- Local shell/command execution is intentionally excluded from this server — every tool only makes outbound HTTP calls or does a DNS lookup, so the server has no way to run code on your device or its own host beyond that.
-- `check_website_status` has an 8-second timeout to avoid hanging on unreachable hosts.
-- Third-party APIs (CoinGecko, GitHub, ipwho.is) enforce their own public rate limits; expect occasional `429` responses under heavy use.
